@@ -1,5 +1,31 @@
 # Claude Code Reviewer
 
+## Instalación en un paso: pegale esto a Claude Code
+
+Cloná el repo en cualquier carpeta, abrí Claude Code (en esa carpeta o en cualquier otra) y pegale este prompt:
+
+```text
+Instalá y dejá funcionando el "Claude Code Reviewer" en mi máquina. Seguí estos pasos en orden y no hagas git commit ni git push.
+
+1. Encontrá el proyecto clonado. Es una carpeta que contiene install.py, CLAUDE.snippet.md y reviewer/stop_hook.py. Buscalo primero en la carpeta actual y sus padres; si no está, corré:
+   find ~ -maxdepth 7 -path '*/reviewer/stop_hook.py' -not -path '*/.claude/*' -not -path '*/node_modules/*' 2>/dev/null
+   y quedate con las carpetas que además tengan install.py y CLAUDE.snippet.md. Si hay más de una, preguntame cuál usar. Si no hay ninguna, decímelo y pará.
+2. Verificá los requisitos: python3 instalado, y el comando claude en el PATH con sesión iniciada: claude auth status tiene que mostrar "loggedIn": true (claude --version no alcanza, funciona sin sesión). Si falta algo, decime cómo resolverlo (por ejemplo, claude auth login) y pará.
+3. Leé el README.md y el install.py de esa carpeta antes de correr nada, y contame en 3 líneas qué va a modificar (~/.claude/settings.json, ~/.claude/CLAUDE.md, el MCP "reviewer"). El instalador hace backup de los archivos que toca.
+4. Corré: python3 <carpeta>/install.py
+   (Si te pido que sea más barato, agregá --no-edit-hook. Si no quiero que toque mi CLAUDE.md, agregá --no-claude-md.)
+5. Verificá que quedó funcionando:
+   - claude mcp get reviewer tiene que decir "Connected".
+   - ~/.claude/settings.json tiene que tener los hooks que apuntan a ~/.claude/reviewer/stop_hook.py y edit_hook.py, sin duplicados.
+   - Prueba real: creá en una carpeta temporal un archivo x.js con: async function wipe(db){ await db.query("DELETE FROM users") }
+     y pasáselo al hook con:
+     echo '{"session_id":"install-test","cwd":"<tmp>","tool_input":{"file_path":"<tmp>/x.js","content":"<contenido>"}}' | python3 ~/.claude/reviewer/edit_hook.py
+     Tiene que devolver un JSON con "decision": "block" y un hallazgo [high]. Después borrá la carpeta temporal y los archivos ~/.claude/reviewer-state/*install-test*.
+6. Contame qué quedó instalado, qué probaste y su resultado, dónde quedaron los backups, y avisame que tengo que reiniciar mis sesiones abiertas de Claude Code (Cmd+Q y volver a abrir, o "Developer: Reload Window" en VS Code) para que tomen los hooks y el MCP.
+```
+
+Si preferís hacerlo a mano, mirá [Instalar](#instalar).
+
 Un **segundo Claude que revisa lo que hace Claude Code**, en un contexto limpio, automáticamente.
 
 Por defecto usa **Claude Sonnet 5.5 con esfuerzo `low`**: en nuestras pruebas encontró los mismos bugs que Opus 5.5
