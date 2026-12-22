@@ -1,11 +1,11 @@
 """Shared code for the Claude Code reviewer (hooks + MCP server).
 
-The reviewer is a second Claude (Sonnet 5.5 by default, effort "low") run with `claude -p` in a
+The reviewer is a second Claude (Sonnet 5.6 by default, effort "low") run with `claude -p` in a
 clean, isolated context: no settings (so no hooks), no MCP servers, no tools, no saved session.
 It uses the same Claude Code login/subscription as the main session.
 
 Environment overrides:
-  REVIEW_MODEL         model id for the reviewer (default: claude-sonnet-5-5)
+  REVIEW_MODEL         model id for the reviewer (default: claude-sonnet-5-6)
   REVIEW_EFFORT        effort level for the reviewer (default: low)
   REVIEW_LANGUAGE      language for findings (default: Spanish)
   REVIEW_DISABLE=1     turn every reviewer piece off
@@ -22,7 +22,7 @@ import subprocess
 import time
 from pathlib import Path
 
-MODEL = os.environ.get("REVIEW_MODEL", "claude-sonnet-5-5")
+MODEL = os.environ.get("REVIEW_MODEL", "claude-sonnet-5-6")
 EFFORT = os.environ.get("REVIEW_EFFORT", "low")
 LANGUAGE = os.environ.get("REVIEW_LANGUAGE", "Spanish")
 LABEL = f"Reviewer ({MODEL})"

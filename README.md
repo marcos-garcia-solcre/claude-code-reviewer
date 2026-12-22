@@ -28,9 +28,21 @@ Si preferís hacerlo a mano, mirá [Instalar](#instalar).
 
 Un **segundo Claude que revisa lo que hace Claude Code**, en un contexto limpio, automáticamente.
 
-Por defecto usa **Claude Sonnet 5.5 con esfuerzo `low`**: en nuestras pruebas encontró los mismos bugs que Opus 5.5
-(8 de 8 en un diff con bugs plantados) en ~11 s y a la mitad de costo. Corre con `claude -p` usando **tu login de
-Claude Code** (la suscripción), así que no necesita API key.
+Por defecto usa **Claude Sonnet 5.6 con esfuerzo `low`**. Corre con `claude -p` usando **tu login de Claude Code**
+(la suscripción), así que no necesita API key.
+
+Lo comparamos con un diff de NestJS con 8 bugs plantados, 6 corridas por modelo con el mismo prompt y esfuerzo `low`
+(22/12/2026):
+
+| Modelo | Bugs encontrados (promedio) | Falsos positivos en el código trampa | Tiempo | Costo API equivalente (sin caché / con caché) |
+|---|---|---|---|---|
+| **Sonnet 5.6** | 7,3 de 8 | 0 de 6 corridas | ~15 s | USD 0,057 / ~0,046 |
+| Sonnet 5.5 | 7,5 de 8 | 6 de 6 corridas (`medium`/`low`) | ~13 s | USD 0,047 / ~0,019 |
+| Opus 5.5 | 7,3 de 8 | 1 de 6 corridas (`low`) | ~14 s | USD 0,088 / ~0,036 |
+
+Es un solo caso, así que las diferencias chicas no son concluyentes. Los tres encontraron siempre los otros 6 bugs;
+lo que varía es la condición de carrera (Sonnet 5.6 la vio en 2 de 6) y el error de zona horaria (Sonnet 5.6 lo vio
+siempre; Sonnet 5.5, en 3 de 6).
 
 ## Qué hace
 
@@ -77,7 +89,7 @@ Se pueden poner en `env` de `~/.claude/settings.json`:
 
 | Variable | Default | Para qué |
 |---|---|---|
-| `REVIEW_MODEL` | `claude-sonnet-5-5` | Modelo del reviewer (ej. `claude-opus-5-5`, `claude-haiku-5-5`). |
+| `REVIEW_MODEL` | `claude-sonnet-5-6` | Modelo del reviewer (ej. `claude-opus-5-5`, `claude-haiku-5-5`). |
 | `REVIEW_EFFORT` | `low` | Esfuerzo del reviewer. |
 | `REVIEW_LANGUAGE` | `Spanish` | Idioma de los hallazgos. |
 | `REVIEW_DISABLE` | — | `1` apaga todo. |
