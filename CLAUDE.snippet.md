@@ -1,6 +1,6 @@
 ## Reviewer (Claude Code Reviewer)
 
-Aparte del advisor, hay un **reviewer**: otro Claude (Sonnet 5.5, esfuerzo low) en un contexto limpio. Usalo por iniciativa propia, sin que el usuario lo pida:
+Aparte del advisor, hay un **reviewer**: otro Claude (Sonnet 5.6, esfuerzo low) en un contexto limpio. Usalo por iniciativa propia, sin que el usuario lo pida:
 
 - Herramienta `mcp__reviewer__review` (MCP `reviewer`). Llamala:
   1. con `kind: "plan"` cuando tengas el plan y **antes de editar**;
